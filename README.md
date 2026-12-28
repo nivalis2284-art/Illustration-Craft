@@ -62,7 +62,23 @@ d.save("demo/project", actor="AI", note="完成皮革主体与横栏遮挡")
 
 ## 快速开始
 
-### Windows x64 完整包（推荐）
+### 一键交给 AI 配置（推荐）
+
+如果你正在使用带命令行能力的 AI 客户端（如 Codex、Claude Code、Antigravity、Cursor 等），可以直接复制下面这段指令发给 AI，由它完成下载、校验、安装与自检：
+
+```text
+请帮我自动安装并配置 Illustration Craft（仓库：https://github.com/nivalis2284-art/Illustration-Craft）：
+
+1. 检查当前系统环境：
+   - Windows x64：从该仓库最新 Release 下载 `illustration-craft-*-windows-x64.zip` 与 `SHA256SUMS.txt`（不要下 GitHub 自动生成的 Source code），校验 SHA-256 后解压到临时目录。
+     - 若你当前是 Codex 环境，直接运行解压目录内的 `bin\windows-x64\runtime\python.exe -I -B -X utf8 scripts\install.py`（不要运行带 pause 的 `install.cmd`）。
+     - 若你是其他 AI 客户端（如 Claude Code / Antigravity / Cursor 等），先备份已有同名技能目录，再将解压出的整个 `illustration-craft` 文件夹安装到你对应的 skills 目录中。
+   - macOS / Linux（或 Release 尚未上传安装包时）：克隆该仓库到本地目录，用 Python 3.12+ 创建虚拟环境并安装 `requirements-lock.txt` 与 `pip install -e . --no-deps`，将 `skills/illustration-craft` 安装到你对应的 skills 目录。
+2. 安装完成后执行自检：运行 `craft doctor`，并用随附的 `examples/fundamentals/sail.py` 在 `~/Illustration Craft/Artwork/` 下生成一个新名称的测试工程确认绘制正常。
+3. 清理临时下载文件，向我汇报最终安装路径、自检结果、测试工程位置，以及是否需要新开会话才能生效；最后问我是否现在就打开本地画室查看。
+```
+
+### 手动安装：Windows x64 完整包
 
 成品包内置隔离的 Python 运行时、绘画依赖与本地画室，**无需预装 Python、Nibelle 或商业绘画软件**，绘画与画室均可离线运行（包内不含 AI 模型，模型由宿主提供）。
 
