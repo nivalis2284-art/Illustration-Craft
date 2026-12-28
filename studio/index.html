@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="craft" content="TOKEN_PLACEHOLDER" />
+    <title>Illustration Craft · 画室</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="icons.js"></script>
+    <script defer src="main.js"></script>
+    <script defer src="performance.js"></script>
+    <script defer src="collab.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 32 32" fill="currentColor">
+          <path d="M3 26C2 11 15 5 30 3c-1 17-8 24-22 23l12-13C12 18 8 23 5 30H2z" />
+          <path opacity=".45" d="M2 17C0 9 3 5 14 3L7 10z" /></svg
+        ><strong>Illustration Craft</strong><small>STUDIO</small>
+      </div>
+      <nav id="modes">
+        <button data-mode="view" class="active" data-i="image">查看</button
+        ><button data-mode="split" data-i="split">对照</button
+        ><button data-mode="note" data-i="note">批注 <span id="nCount"></span></button>
+      </nav>
+      <div class="actions">
+        <button id="undo" data-i="undo" title="撤销 Ctrl Z"></button
+        ><button id="redo" data-i="redo" title="重做 Ctrl Shift Z"></button><i></i>
+        <button id="save" data-i="save">保存</button
+        ><button id="export" class="primary" data-i="download">导出</button>
+      </div>
+    </header>
+    <main>
+      <aside id="library">
+        <div class="row h">
+          <b>作品库</b><button id="import" data-i="open" title="导入工程或画稿">导入</button
+          ><input
+            hidden
+            type="file"
+            id="upload"
+            accept=".zip,.png,.jpg,.jpeg,.webp,.svg,.psd,.ora,.tiff,.bmp"
+          />
+        </div>
+        <div id="projects"></div>
+        <section>
+          <div class="h row">
+            <b>显示预设</b><button data-i="plus" id="newpreset" title="保存当前组合"></button>
+          </div>
+          <div id="presets"></div>
+        </section>
+        <section id="spots">
+          <div class="row h">
+            <b>观察区</b><button id="newspot" data-i="pin" title="记住当前取景"></button>
+          </div>
+          <div id="bookmarks"></div>
+        </section>
+        <div class="bottom">
+          <button id="versions" data-i="clock">版本历史</button
+          ><button id="help" data-i="info" title="快捷键与说明"></button>
+        </div>
+      </aside>
+      <div id="workspace">
+        <div class="strip row">
+          <button data-i="left" id="toggleL" title="作品库"></button> <strong id="title">画布</strong
+          ><span id="dirty"></span><span id="type"></span>
+          <div class="grow"></div>
+          <button id="flip" data-i="mirror" title="水平翻转查看"></button>
+          <button id="gray" data-i="sun" title="灰度查看"></button>
+          <button id="toggleR" data-i="right" title="显示或隐藏图层"></button>
+        </div>
+        <div class="row" id="sessionBar">
+          <button id="live" title="跟随磁盘上最新保存的版本">跟随</button>
+          <span id="sync" role="status"></span>
+          <button id="latest" hidden>看新版</button>
+          <div class="grow"></div>
+          <button id="replay" data-i="clock">回顾</button>
+          <button id="showcase" data-i="pen">演示</button>
+          <input id="score" type="file" accept=".json" hidden />
+        </div>
+        <div class="bar" id="comparer" hidden>
+          <span>左侧</span
+          ><select id="against"></select
+          ><button id="ref" title="同画幅参考图" data-i="open">参考图</button
+          ><input id="refFile" type="file" accept="image/png,image/jpeg,image/webp" hidden /><span
+            >右侧 · 当前画面</span
+          >
+        </div>
+        <div class="bar" id="notice" hidden></div>
+        <div id="board" tabindex="0">
+          <div id="stage" hidden>
+            <img draggable="false" id="art" /><img draggable="false" id="compare" hidden />
+            <div id="marks"></div>
+          </div>
+          <div id="divider" hidden><span>‹ ›</span></div>
+          <div id="empty" hidden>
+            <h2>打开第一幅作品</h2>
+            <p>导入 SVG、PSD、ORA、位图或画室 ZIP</p>
+            <button id="welcome" class="primary" data-i="open">选择文件</button>
+          </div>
+          <div id="busy" hidden>正在渲染…</div>
+          <div id="coord"></div>
+        </div>
+        <div id="foot" class="row">
+          <span id="size"></span>
+          <div id="tools">
+            <button data-i="hand" id="pan" title="平移 · 按住空格"></button
+            ><button id="pick" data-i="target" title="点选画面中的图层"></button><i></i>
+            <button data-i="minus" id="minus" title="缩小"></button
+            ><button id="zoom" title="原尺寸 · 1">100%</button
+            ><button data-i="plus" id="plus" title="放大"></button>
+            <button data-i="fit" id="fit" title="适应窗口 · 0"></button>
+          </div>
+          <div class="row">
+            <button id="bg" data-i="grid" title="更换衬底"></button
+            ><button data-i="full" title="全屏 · F" id="full"></button>
+          </div>
+        </div>
+      </div>
+      <aside id="inspector">
+        <div id="layerUI">
+          <div class="h row">
+            <b data-i="layers">图层 <span id="amount"></span></b>
+            <div>
+              <button id="group" data-i="folder" title="将所选图层编组"></button
+              ><button id="reset" title="恢复已保存的图层状态">还原</button>
+            </div>
+          </div>
+          <label class="search" data-i="zoom"><input placeholder="搜索图层" id="search" /></label>
+          <div class="row pane">
+            <select id="blend" title="混合模式"></select
+            ><button id="lock" title="保护图层"></button
+            ><button id="solo" title="暂时只显示选中图层">独显</button>
+          </div>
+          <div class="row pane sub">
+            <span>不透明度</span><input type="range" id="opacity" min="0" max="100" /><span
+              id="opText"
+            ></span><button id="tone">调色</button>
+          </div>
+          <div id="layers"></div>
+          <div id="layerFoot">
+            <div class="row">
+              <input id="rename" maxlength="160" aria-label="图层名称" /><button
+                id="up"
+                data-i="up"
+                title="向上移动一层"
+              ></button
+              ><button id="down" data-i="down" title="向下移动一层"></button>
+            </div>
+            <div class="row">
+              <button data-i="download" id="part">导出所选</button
+              ><button id="parent" title="更改父组">移至组…</button>
+            </div>
+          </div>
+        </div>
+        <div id="notesUI" hidden>
+          <div class="h row">
+            <b>修改批注</b><button id="feedback" data-i="download">导出批注</button>
+          </div>
+          <p class="tip">框选后可关联具体笔迹。保存版本后，AI 能读取批注。保护区会拦截改变该处画面的程序提交。</p>
+          <div id="notes"></div>
+        </div>
+      </aside>
+    </main>
+    <dialog id="modal">
+      <div class="row">
+        <h2 id="caption"></h2>
+        <button data-i="cross" id="close" title="关闭"></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="toast" hidden></div>
+  </body>
+</html>

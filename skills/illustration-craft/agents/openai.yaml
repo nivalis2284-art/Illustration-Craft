@@ -1,0 +1,4 @@
+interface:
+  display_name: "插画创作与精修"
+  short_description: "原创或临摹、可编辑分层绘画、自然笔触、局部修订、绘制演示与动态插画"
+  default_prompt: "用 $illustration-craft 根据作品目标选择画法，保护已有细节，复查并交付可编辑成果。"

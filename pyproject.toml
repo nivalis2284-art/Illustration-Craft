@@ -1,0 +1,18 @@
+[build-system]
+requires=["setuptools>=68"]
+build-backend="setuptools.build_meta"
+
+[project]
+name="illustration-craft"
+version="0.1.0"
+requires-python=">=3.11"
+dependencies=["skia-python>=138", "numpy>=1.26", "fonttools>=4.50", "Pillow>=10", "lxml>=5"]
+
+[project.optional-dependencies]
+psd=["psd-tools[composite]==1.26.0"]
+analysis=["scipy","shapely","av"]
+test=["pytest>=8","playwright>=1.50"]
+[project.scripts]
+craft="illustration_craft.__main__:main"
+[tool.setuptools.packages.find]
+where=["engine"]

@@ -1,0 +1,7 @@
+[
+  {"op":"group","name":"叶片","id":"leaf"},
+  {"op":"layer","name":"色面","id":"base","parent":"leaf"},
+  {"op":"fill","layer":"base","id":"shape","d":"M18 96 Q33 14 139 13 Q116 104 18 96Z","color":"#397d68"},
+  {"op":"layer","name":"笔迹","id":"line","parent":"leaf"},
+  {"op":"stroke","layer":"line","d":"M12 103 Q69 49 123 26","color":"#eccb78","width":4,"pressure":[0.4,1,0.16]}
+]
