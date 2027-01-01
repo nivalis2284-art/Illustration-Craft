@@ -89,7 +89,7 @@ def doctor():
         raise ValueError("Incomplete portable package. Extract the entire release ZIP.")
     return dict(
         ok=True,
-        version="0.1.0",
+        version="0.2.0",
         python=platform.python_version(),
         portable=portable,
         studio=ready,

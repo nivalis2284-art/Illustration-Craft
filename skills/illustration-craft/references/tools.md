@@ -12,6 +12,7 @@
 | [pigment.py](../scripts/pigment.py) | NumPy。寻找狭长形状的中线另需 SciPy |
 | [art_check.py](../scripts/art_check.py) | NumPy、Pillow。解码至 8 位 RGBA，不执行 ICC 转换 |
 | [film.py](../scripts/film.py) | PATH 中需 FFmpeg、ffprobe。倍速需 libx264，局部运动检查需 PyAV、NumPy 和 art_check 的依赖 |
+| [character_check.py](../scripts/character_check.py) | [边缘、镜像和重心](edge-quality.md)用 Pillow、NumPy。另装 psd-tools 可用 [PSD 预检、投影索引和独显试移](live2d/import.md) |
 | [selftest.py](../scripts/selftest.py) | 合成测试使用前五项依赖，不读作品。运行 `python -B "$scripts/selftest.py"`。视频另以实际候选验证 |
 
 缺什么装什么，优先复用现有解释器或在隔离环境中安装。OpenEXR、浮点、高位深、特殊色彩管理或非标准影片需换对应原生读取和校验方法。不要把降位深结果当作高位深一致的证明。

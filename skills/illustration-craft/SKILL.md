@@ -1,6 +1,6 @@
 ---
 name: illustration-craft
-description: "数字插画创作、参考临摹、局部精修和可编辑交付。处理角色走样、五官与手势、道具透视、错误线条与手绘重线、衣褶纹样、透明净线、光影拆分、氛围和横竖扩画，以及绘画过程记录、绘制演示重建、动态壁纸、封面和短片。对现有画稿、分层文件、截图或视频可只诊断、修一处或验收。适用于原生绘画软件、SVG、分层位图和代码绘制。"
+description: "数字插画创作、参考临摹、局部精修和可编辑交付。处理角色走样、五官与手势、道具透视、错误线条与手绘重线、衣褶纹样、透明净线、光影拆分、赛璐璐材质、抗锯齿与高清重绘、Live2D 角色原画拆件、补绘防穿帮和 Cubism 导入前 PSD 检查、氛围和横竖扩画，以及绘画过程记录、绘制演示重建、动态壁纸、封面和短片。对现有画稿、分层文件、截图或视频可只诊断、修一处或验收。适用于原生绘画软件、SVG、分层位图和代码绘制。"
 ---
 
 # 插画创作与精修
@@ -23,7 +23,7 @@ description: "数字插画创作、参考临摹、局部精修和可编辑交付
 
 ## 按眼下的问题选读
 
-直接读最有关的一两项，用到其他能力再展开。下表没有执行次序。
+直接读最有关的一两项，用到其他能力再展开。下表没有执行次序。只有涉及独立运动、模型素材或 Cubism 时才展开 Live2D 专题。普通 PSD 整理按编辑目的选层，用户只要拆件清单时先交清单。
 
 | 问题 | 关键手段 |
 |---|---|
@@ -33,6 +33,12 @@ description: "数字插画创作、参考临摹、局部精修和可编辑交付
 | 袖口、门襟、裙摆、条纹与针脚 | [受力和布面](references/fabric.md) |
 | 笔锋、压感、真实材料的边缘 | [选笔与校笔](references/brushes.md) · [运笔及三种线稿](references/strokes.md) |
 | 固有色、明暗种类和情绪 | [光影与配色](references/lighting.md) · [材质和多输入效果](references/surfaces.md) |
+| 局部越修越偏、线条僵硬、书脊与金属皮革像同一材质 | [角色精绘与结构保护](references/character-refinement.md) |
+| 模糊、锯齿、镜像校形或构图偏心 | [边缘质量与对称](references/edge-quality.md) |
+| 为 Live2D 评估或拆层、安排补绘和投影 | [运动规划与 PSD 分工](references/live2d/planning.md) |
+| 睫毛断口、闭眼漏白、开口露底 | [眼口结构与试形](references/live2d/face.md) |
+| 转头露缝、衣物摆动、跨组投影、肩带归属 | [发束、衣装与遮挡](references/live2d/overlap.md) |
+| Cubism 交接、PSD 预检或制作载入副本 | [导入和实机复核](references/live2d/import.md) |
 | 分组、退化、全开一致与独显穿模 | [分层和复验](references/layers.md) |
 | 应保留哪些源文件，换软件后怎么验证 | [可编辑资产与格式](references/exchange.md) |
 | 记录实际动作或重建可观赏演示 | [记录与导演](references/recording.md) · [逐笔构造](references/replay.md) |

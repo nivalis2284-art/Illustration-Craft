@@ -17,7 +17,7 @@ ROOT = HERE.parent
 PY_URL = "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip"
 PY_SHA = "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3"
 NAME = "illustration-craft"
-RELEASE = NAME + "-0.1.0-windows-x64.zip"
+RELEASE = NAME + "-0.2.0-windows-x64.zip"
 
 
 def verify(path, digest):

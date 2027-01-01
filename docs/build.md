@@ -41,7 +41,7 @@ $py = '.\.venv\Scripts\python.exe'
 & $py -B -m pytest -q tests
 & $py -B tools/studio_smoke.py
 & $py -B tools/collaboration_smoke.py
-& $py -B packaging/smoke.py dist/illustration-craft-0.1.0-windows-x64.zip --browser
+& $py -B packaging/smoke.py dist/illustration-craft-0.2.0-windows-x64.zip --browser
 ```
 
 发布包测试使用临时 CODEX_HOME，预置同名旧版，检查备份后移走解压源目录，再用安装结果执行画稿。子进程 PATH 只含系统目录，并故意设置无效的 Python 环境变量。测试包含中文与空格路径、批量绘制、版本恢复、图像导出、PSD / ORA / SVG 回读和本机画室。去掉 --browser 可以只检查网页响应。上述测试不替代其他机器以及 Photoshop、Krita 的实际显示验证。

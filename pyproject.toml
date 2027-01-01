@@ -4,7 +4,7 @@ build-backend="setuptools.build_meta"
 
 [project]
 name="illustration-craft"
-version="0.1.0"
+version="0.2.0"
 requires-python=">=3.11"
 dependencies=["skia-python>=138", "numpy>=1.26", "fonttools>=4.50", "Pillow>=10", "lxml>=5"]
 

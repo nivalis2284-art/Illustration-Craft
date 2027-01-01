@@ -188,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
     subs = parser.add_subparsers(dest="command", required=True)
     from . import portable
 
-    parser.add_argument("--version", action="version", version="Illustration Craft 0.1.0")
+    parser.add_argument("--version", action="version", version="Illustration Craft 0.2.0")
     portable.commands(subs)
     review_commands(subs)
     inbox = subs.add_parser("feedback", help="read saved studio annotations in canvas pixels")
